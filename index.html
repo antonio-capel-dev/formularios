@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wizard Form</title>
+
+    <!-- Google Fonts - Jost -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols - UN SOLO LINK ✅ -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="estilos/style-3.CSS">
+</head>
+
+<body>
+    <!--Ruletita cambiar color-->
+    <div id="ruleta-cambiar-color">
+        <h4>COLOR OPTION</h4>
+        <ul>
+            <li><a class="color-2" href="#"></a></li>
+            <li><a class="color-3" href="#"></a></li>
+            <li><a class="color-4" href="#"></a></li>
+            <li><a class="color-5" href="#"></a></li>
+        </ul>
+    </div>
+
+    <!--Contenedor principal-->
+    <div class="wrapper">
+        
+        <!--Encabezado del wizard-->
+        <div class="wizard-header">
+            <h3>Upgrade your Account</h3>
+            <p class="wizard-subtitle">Latest updates</p>
+        </div>
+
+        <!--Barra de progreso de pasos-->
+        <div class="multisteps-form__progress">
+            <button class="multisteps-form__progress-btn js-active">
+                <span class="step-icon">✓</span>
+                Application data
+            </button>
+            <button class="multisteps-form__progress-btn">
+                <span class="step-number">2</span>
+                Tax residency
+            </button>
+            <button class="multisteps-form__progress-btn">
+                <span class="step-number">3</span>
+                Identity card
+            </button>
+            <button class="multisteps-form__progress-btn">
+                <span class="step-number">4</span>
+                E-mail Id
+            </button>
+            <button class="multisteps-form__progress-btn">
+                <span class="step-number">5</span>
+                Reviews
+            </button>
+        </div>
+
+        <!--Formulario-->
+        <form action="#" class="multisteps-form" id="wizard">
+            
+            <!-- Indicador de progreso (COMPARTIDO) -->
+            <div class="wizard-progress">
+                <span>1 of 5 Completed</span>
+                <div class="progress-bar">
+                    <div class="progress-bar__fill" style="width: 20%;"></div>
+                </div>
+            </div>
+
+            <!-- Panel del paso 1 -->
+            <div class="multisteps-form__panel js-active">
+                
+
+
+                <!-- Fieldset -->
+                <fieldset class="applicant-data">
+                    <legend>Applicant Data</legend>
+
+                    <!-- Fila 1: First-name y Last-name -->
+                    <div class="form-row">
+                        <div class="form-holder">
+                            <label for="first-name">First-name</label>
+                            <input type="text" id="first-name" name="first-name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-holder">
+                            <label for="last-name">Last-name</label>
+                            <input type="text" id="last-name" name="last-name" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <!-- Fila 2: Email -->
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <!-- Fila 3: Phone -->
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <!-- Fila 4: Company -->
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="company-name">Company name</label>
+                            <input type="text" id="company-name" name="company" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Fila 5: Country -->
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="country">Country</label>
+                            <select id="country" name="country" class="form-control" required>
+                                <option value="">Select country</option>
+                                <option value="Spain">Spain</option>
+                                <option value="usa">USA</option>
+                                <option value="uk">UK</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Fila 6: Address -->
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" name="address" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Fila 7: Occupation -->
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="occupation">Occupation group</label>
+                            <select id="occupation" name="occupation" class="form-control">
+                                <option value="">Select occupation</option>
+                                <option value="developer">Developer</option>
+                                <option value="designer">Designer</option>
+                                <option value="manager">Manager</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+
+                </fieldset>
+            </div>
+
+            <!-- Panel del paso 2: Tax Residency -->
+            <div class="multisteps-form__panel">
+
+                <fieldset class="applicant-data">
+                    <legend>Tax Residency</legend>
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="tax-id">Tax ID Number (TIN)</label>
+                            <input type="text" id="tax-id" name="tax-id" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="fiscal-address">Fiscal Address</label>
+                            <input type="text" id="fiscal-address" name="fiscal-address" class="form-control">
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Panel del paso 3: Identity Card -->
+            <div class="multisteps-form__panel">
+
+                <fieldset class="applicant-data">
+                    <legend>Identity Card</legend>
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="id-type">ID Type</label>
+                            <select id="id-type" name="id-type" class="form-control" required>
+                                <option value="">Select ID Type</option>
+                                <option value="passport">Passport</option>
+                                <option value="id-card">National ID Card</option>
+                                <option value="drivers-license">Driver's License</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="id-number">ID Number</label>
+                            <input type="text" id="id-number" name="id-number" class="form-control" required>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Panel del paso 4: Account Security -->
+            <div class="multisteps-form__panel">
+
+                <fieldset class="applicant-data">
+                     <legend>Account Security</legend>
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" name="username" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <label for="confirm-password">Confirm Password</label>
+                            <input type="password" id="confirm-password" name="confirm-password" class="form-control" required>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Panel del paso 5: Reviews -->
+            <div class="multisteps-form__panel">
+
+                <fieldset class="applicant-data">
+                    <legend>Review & Submit</legend>
+                    <div class="form-row">
+                        <div class="form-holder w-100">
+                            <p style="margin-bottom: 20px; font-size: var(--font-size-medium);">Please review your information before submitting. By clicking 'Submit', you agree to our Terms and Conditions.</p>
+                             <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="terms" name="terms" required style="width: 20px; height: 20px; cursor: pointer;">
+                                <label for="terms" style="margin: 0; cursor: pointer;">I agree to the Terms and Conditions</label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <!-- Botones de navegación (COMPARTIDOS) -->
+            <div class="form-buttons">
+                <button type="button" class="btn-prev" title="Back">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    BACK
+                </button>
+                <button type="button" class="btn-next" title="Next">
+                    NEXT
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+
+        </form>
+        
+    </div>
+    <!-- Cierre del wrapper -->
+
+    <script src="javascript/app.js"></script>
+</body>
+</html>
