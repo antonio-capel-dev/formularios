@@ -4,14 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wizard Form</title>
-
-    <!-- Google Fonts - Jost -->
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Material Symbols - UN SOLO LINK ✅ -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-
-    <!-- Tu CSS -->
     <link rel="stylesheet" href="estilos/style-3.CSS">
 </head>
 
@@ -60,27 +54,27 @@
             </button>
         </div>
 
-        <!--Formulario-->
+        <!--formulario-->
         <form action="#" class="multisteps-form" id="wizard">
             
-            <!-- Indicador de progreso (COMPARTIDO) -->
+            <!-- indicador de progreso -->
             <div class="wizard-progress">
                 <span>1 of 5 Completed</span>
                 <div class="progress-bar">
-                    <div class="progress-bar__fill" style="width: 20%;"></div>
+                    <div class="progress-bar__fill" style></div>
                 </div>
             </div>
 
-            <!-- Panel del paso 1 -->
+            <!-- panel del paso 1 -->
             <div class="multisteps-form__panel js-active">
                 
 
 
-                <!-- Fieldset -->
+                <!--campos de datos fieldset -->
                 <fieldset class="applicant-data">
                     <legend>Applicant Data</legend>
 
-                    <!-- Fila 1: First-name y Last-name -->
+                    <!-- fila1: first name y last name -->
                     <div class="form-row">
                         <div class="form-holder">
                             <label for="first-name">First-name</label>
@@ -93,7 +87,7 @@
                         </div>
                     </div>
 
-                    <!-- Fila 2: Email -->
+                    <!-- fila2: email -->
                     <div class="form-row">
                         <div class="form-holder w-100">
                             <label for="email">Email</label>
@@ -101,7 +95,7 @@
                         </div>
                     </div>
 
-                    <!-- Fila 3: Phone -->
+                    <!-- fila3: telefono -->
                     <div class="form-row">
                         <div class="form-holder w-100">
                             <label for="phone">Phone</label>
@@ -109,15 +103,15 @@
                         </div>
                     </div>
 
-                    <!-- Fila 4: Company -->
+                    <!-- fila4: compañia -->
                     <div class="form-row">
                         <div class="form-holder w-100">
                             <label for="company-name">Company name</label>
                             <input type="text" id="company-name" name="company" class="form-control">
                         </div>
                     </div>
-
-                    <!-- Fila 5: Country -->
+f
+                    <!-- fila5: pais -->
                     <div class="form-row">
                         <div class="form-holder w-100">
                             <label for="country">Country</label>
@@ -130,7 +124,7 @@
                         </div>
                     </div>
 
-                    <!-- Fila 6: Address -->
+                    <!-- fila6: direccion -->
                     <div class="form-row">
                         <div class="form-holder w-100">
                             <label for="address">Address</label>
@@ -138,7 +132,7 @@
                         </div>
                     </div>
 
-                    <!-- Fila 7: Occupation -->
+                    <!-- fila7: ocupacion -->
                     <div class="form-row">
                         <div class="form-holder w-100">
                             <label for="occupation">Occupation group</label>
@@ -151,12 +145,15 @@
                         </div>
                     </div>
 
-
+                    <!-- IMAGEN PELdaño 1: La he puesto abajo a la izquierda con un margen superior para que respire -->
+                    <div style="text-align: left; margin-top: 20px;">
+                        <img src="img/imagenpagina1.png" alt="Step 1 Image" style="max-width: 150px;">
+                    </div>
 
                 </fieldset>
             </div>
 
-            <!-- Panel del paso 2: Tax Residency -->
+            <!-- panel del paso 2 residencia -->
             <div class="multisteps-form__panel">
 
                 <fieldset class="applicant-data">
@@ -173,10 +170,14 @@
                             <input type="text" id="fiscal-address" name="fiscal-address" class="form-control">
                         </div>
                     </div>
+                    <!-- IMAGEN PELdaño 2 -->
+                    <div style="text-align: left; margin-top: 20px;">
+                        <img src="img/imagenpagina2.png" alt="Step 2 Image" style="max-width: 150px;">
+                    </div>
                 </fieldset>
             </div>
 
-            <!-- Panel del paso 3: Identity Card -->
+            <!-- panel del paso3: -->
             <div class="multisteps-form__panel">
 
                 <fieldset class="applicant-data">
@@ -198,10 +199,13 @@
                             <input type="text" id="id-number" name="id-number" class="form-control" required>
                         </div>
                     </div>
+                    <div style="text-align: left; margin-top: 20px;">
+                         <img src="img/imagenpagina3.png" alt="Step 3 Image" style="max-width: 150px;">
+                    </div>
                 </fieldset>
             </div>
 
-            <!-- Panel del paso 4: Account Security -->
+            <!-- panel del paso 4: cuentas de seguridad -->
             <div class="multisteps-form__panel">
 
                 <fieldset class="applicant-data">
@@ -224,10 +228,13 @@
                             <input type="password" id="confirm-password" name="confirm-password" class="form-control" required>
                         </div>
                     </div>
+                    <div style="text-align: left; margin-top: 20px;">
+                         <img src="img/imagenpagina4.png" alt="Step 4 Image" style="max-width: 150px;">
+                    </div>
                 </fieldset>
             </div>
 
-            <!-- Panel del paso 5: Reviews -->
+            <!-- panel del paso 5:  -->
             <div class="multisteps-form__panel">
 
                 <fieldset class="applicant-data">
@@ -241,10 +248,14 @@
                             </div>
                         </div>
                     </div>
+                    <div style="text-align: left; margin-top: 20px;">
+                         <img src="img/imagenpagina5.png" alt="Step 5 Image" style="max-width: 150px;">
+                    </div>
                 </fieldset>
             </div>
 
-            <!-- Botones de navegación (COMPARTIDOS) -->
+            <!-- botones de navegacion -->
+            <!-- Botones para ir para atrás o para adelante. El JS controla qué hacen. -->
             <div class="form-buttons">
                 <button type="button" class="btn-prev" title="Back">
                     <span class="material-symbols-outlined">arrow_back</span>
@@ -259,7 +270,7 @@
         </form>
         
     </div>
-    <!-- Cierre del wrapper -->
+    <!-- cierre del wrapper -->
 
     <script src="javascript/app.js"></script>
 </body>

@@ -78,7 +78,7 @@ function updateProgressButtons(stepIndex) {
     }
 
     // Lógica para los iconos (✓ o número)
-    const icon = btn.querySelector(".step-icon, .step-number, .material-symbols-outlined");
+    const icon = btn.querySelector(".step-icon, step-number, .material-symbols-outlined");
 
     if (index < stepIndex) {
       // PASADO: Si el paso ya lo completamos (index es menor que stepIndex)
@@ -202,6 +202,15 @@ function validateCurrentStep() {
         input.style.borderColor = "#dc3545";
       }
     }
+    
+    // C. Si todo está bien, ponemos VERDE
+    if (input.style.borderColor !== "rgb(220, 53, 69)" && input.style.borderColor !== "#dc3545") {
+         // Verificamos de nuevo si estaba vacío para no poner verde un campo vacío no tocado 
+         // pero como requiredInputs solo tiene required, si llega aquí es que tiene valor (por el check previo del trim)
+         if (input.value.trim()) {
+             input.style.borderColor = "#4caf50";
+         }
+    }
   });
 
   return isValid; // Devolvemos true si todo está bien, false si falló algo
@@ -228,6 +237,56 @@ btnNext.addEventListener("click", function () {
     showStep(currentStep); // Actualizamos la vista
   }
 });
+
+// ========================================
+// 8.1 EVENT LISTENERS PARA VALIDACIÓN EN TIEMPO REAL
+// ========================================
+/* Profe, esto es para el Punto Extra de UX:
+   En lugar de esperar a dar click en Next, voy comprobando si lo que escriben está bien
+   mientras escriben ('input') o cuando salen del campo ('blur').
+   Si está bien -> VERDE. Si está mal -> ROJO. */
+const allInputs = document.querySelectorAll(".form-control[required]");
+
+allInputs.forEach((input) => {
+  input.addEventListener("input", function() {
+    validateSingleInput(input);
+  });
+  
+  // También cuando pierden el foco (blur)
+  input.addEventListener("blur", function() {
+    validateSingleInput(input);
+  });
+});
+
+function validateSingleInput(input) {
+  let isValid = true;
+  
+  // A. Validar si está vacío (el .trim() es para que no me cuelen espacios en blanco)
+  if (!input.value.trim()) {
+    isValid = false;
+  }
+
+  // B. Validación extra para emails (con una Expresion Regular que encontré)
+  if (input.type === "email" && input.value) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(input.value)) {
+      isValid = false;
+    }
+  }
+
+  // Aplicar colores (el feedback visual)
+  if (isValid) {
+    input.style.borderColor = "#4caf50"; // VERDE = TODO OK
+    input.classList.remove("shake");
+  } else {
+    // Solo ponemos rojo si el usuario ya intentó escribir algo
+    if (input.value.trim() !== "") {
+        input.style.borderColor = "#dc3545"; // ROJO = ERROR
+    } else {
+        input.style.borderColor = ""; // Si lo vacían, lo dejo neutro
+    }
+  }
+}
 
 // Click en botón BACK
 btnPrev.addEventListener("click", function () {
